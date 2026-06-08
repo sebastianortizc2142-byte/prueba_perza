@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PERZA | Estilo Atemporal y Minimalista</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#454747",
+                        "outline-variant": "#c4c7c7",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#3b4a40",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface": "#f9f9f7",
+                        "background": "#f9f9f7",
+                        "secondary-fixed": "#d6e7d9",
+                        "outline": "#747878",
+                        "surface-bright": "#f9f9f7",
+                        "surface-container-low": "#f4f4f2",
+                        "surface-container-highest": "#e2e3e1",
+                        "secondary-fixed-dim": "#bacbbe",
+                        "on-tertiary-fixed-variant": "#693a2c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e6",
+                        "secondary-container": "#d6e7d9",
+                        "on-tertiary-container": "#c38774",
+                        "surface-variant": "#e2e3e1",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeeec",
+                        "on-tertiary-fixed": "#341005",
+                        "on-secondary-container": "#59685d",
+                        "on-background": "#1a1c1b",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-secondary-fixed": "#111e16",
+                        "on-primary-container": "#949595",
+                        "on-surface": "#1a1c1b",
+                        "tertiary-fixed": "#ffdbd0",
+                        "surface-tint": "#5d5f5e",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#434748",
+                        "primary-container": "#2c2e2e",
+                        "primary": "#171919",
+                        "inverse-surface": "#2f3130",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#fab7a3",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "secondary": "#536257",
+                        "surface-dim": "#dadad8",
+                        "tertiary-container": "#4b2215",
+                        "tertiary": "#310e04"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["EB Garamond"],
+                        "headline-lg": ["EB Garamond"],
+                        "display-lg-mobile": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .masonry { column-count: 2; column-gap: 24px; }
+        @media (min-width: 768px) { .masonry { column-count: 3; } }
+        .image-zoom:hover img { transform: scale(1.05); }
+        .glass-nav { backdrop-filter: blur(8px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container">
+<!-- 1. Announcement Bar -->
+<div class="bg-primary text-on-primary py-2 px-margin-mobile flex justify-center items-center relative z-[60]" id="announcement-bar">
+<p class="font-label-sm text-label-sm text-center uppercase tracking-widest">Envío gratuito en pedidos superiores a 80€ · Devoluciones gratuitas en 30 días</p>
+<button class="absolute right-margin-mobile flex items-center hover:opacity-70 transition-opacity" onclick="document.getElementById('announcement-bar').style.display='none'">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- 2. Sticky Nav (Based on TopNavBar Shared Component) -->
+<header class="fixed top-0 w-full z-50 transition-all duration-300" id="main-nav">
+<!-- Structural offset for announcement bar if needed, but sticky usually needs top-0 -->
+<div class="bg-surface/95 backdrop-blur-sm shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-label-md text-label-md uppercase tracking-widest text-primary border-b border-primary pb-1" href="#">New Arrivals</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Essentials</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Collections</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</div>
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="font-display-lg text-display-lg text-primary italic absolute left-1/2 -translate-x-1/2" href="/">PERZA</a>
+<div class="flex items-center gap-sm md:gap-gutter">
+<button class="hover:scale-95 transition-transform"><span class="material-symbols-outlined">person</span></button>
+<button class="hover:scale-95 transition-transform"><span class="material-symbols-outlined">search</span></button>
+<button class="relative hover:scale-95 transition-transform">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- 3. Hero Section -->
+<section class="relative h-[85vh] w-full overflow-hidden flex items-center justify-center">
+<img alt="Editorial shot of PERZA timeless essentials" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiW7FmMSYdUhQLIdEQXSC5KH58_kVPDsSwbUuAVGVuRVu2XDWJxY23qXfRRSAym79KKK2zOnykez4smpYMFleFomCQxuf3CcnYlwHeFqw2JyjKdEgsiW1ZtAnN9K9YFpkzBKwN39gcjvn54WzuVeWZpqWisRR8TBJryiDpATQf7ur8mfj-C7pLst4wscbbgbL0nOKB-hRgkFz1O2aRBdpw6zbofSmwWxr0Nx9QMyTbhEscGlojr0Vr6cfaf0O4FTEXBzIM-u1iJ8w"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+<div class="relative z-10 text-center text-on-primary px-margin-mobile max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-display-lg mb-4">Estilo Atemporal para el Día a Día</h1>
+<p class="font-body-lg text-body-lg mb-lg opacity-90">Piezas esenciales diseñadas para durar.</p>
+<div class="flex flex-col md:flex-row gap-gutter justify-center items-center">
+<a class="bg-primary text-on-primary px-10 py-4 font-label-md uppercase tracking-widest hover:bg-on-surface-variant transition-colors w-full md:w-auto" href="#">Ver Colección</a>
+<a class="border border-on-primary text-on-primary px-10 py-4 font-label-md uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-all w-full md:w-auto" href="#">Nuestra Historia</a>
+</div>
+</div>
+</section>
+<!-- Under Hero Icons -->
+<div class="bg-surface-container-low py-6 border-b border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-mobile flex flex-wrap justify-between items-center gap-gutter text-on-surface-variant">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">local_shipping</span> <span class="text-label-sm uppercase tracking-wider">Envío gratuito +80€</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">assignment_return</span> <span class="text-label-sm uppercase tracking-wider">Devolución 30 días</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">auto_awesome</span> <span class="text-label-sm uppercase tracking-wider">Materiales premium</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">eco</span> <span class="text-label-sm uppercase tracking-wider">Producción responsable</span></div>
+</div>
+</div>
+<!-- 4. Social Proof -->
+<section class="bg-surface-container-highest py-3">
+<div class="text-center font-label-sm text-label-sm text-on-surface-variant tracking-wider">
+                ⭐⭐⭐⭐⭐ Más de 2.400 clientes satisfechos · Valoración media 4.8/5
+            </div>
+</section>
+<!-- 5. Collection Categories -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a class="group relative aspect-[3/4] overflow-hidden" href="#">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close up of high quality cotton textures in cream and beige tones, representing essential clothing items in a bright, minimalist setting with soft natural shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgLvtBVPvMJV7bCVtqFd29exYtsrN-OfIzpwoimwHtmr5drYI0Cs5wrQfdcYwgy23J04XlRt0CL7w5FiWIOqPu-Z71GGimAxTCPMW6kqtCZYfHY1fbxVQPAuXS_cm0lYMbGAqsKKRHUQ9-_pfhi2KvhP4Si3n_w0949bhCbN3c86yzPbe_iijpB635z3OxYtwZcWagOldhHk6NHG6JQZH_iPSpfky3R1rjmVRpfYp1tJgYxFjymou6AlpoJwLiHRbnOLPB2S08Deg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Esenciales</h3>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm uppercase opacity-90">Desde 45€</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</a>
+<a class="group relative aspect-[3/4] overflow-hidden" href="#">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Professional fashion photography of a modern minimalist outfit draped over a simple chair, featuring neutral grey and charcoal colors with elegant silhouettes and soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjzWRJf_3o2k0MD5zk175GBSL7zx4_4uPh2Jh1ILvFxkDE14Q7O9pqfQAplXFqSDeVMibJfEsX8HK-4MjsAaj-KwXk0eZQEksx4IB1tsk5c3G4Ed-gEHj11gJWS-9l1zkL7pKsevsZQnttAMcv3vO6yy66ji1pbJBZUXWoN9BgjweFrnzRwvS2_WL-GYnRlHOCx4VnSgxMlVFM2SNGgRW7SF1RHiSRSoWSgfMQnfs4ROAcKNX9Y0wum74kzcFNJ3UoxKnjB4mLF1A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Nueva Colección</h3>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm uppercase opacity-90">Explorar</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</a>
+<a class="group relative aspect-[3/4] overflow-hidden" href="#">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="High-end leather accessories including a minimalist bag and belt, styled in a clean architectural environment with warm sunlight and dramatic shadows emphasizing texture and form." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJPatKAFOj6kJIDqpbdgzoHEsmOOv37x7FCcnP5rXJtCB0XJG6zLjbJj8m7MYhg4pxwbZNDUS_Js-oaT2KLwfsq8ky2iRZCOWzXkdPLJ09m-sZHWB-GUuaoKxfmFQOucHZoJbqxSG0_xkXIuq06V4PR7vxjt_Drir-sCJZRStL_AUb-H_1Ut8uJq-vMRZkoyCBd-tkonmTjoXX7BT9hXX-ZQcYv8LFqozdaYhrw6a1VNgJjnBMhRb8z9UdrJr4_Krip48npW5DkP4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-xs">Accesorios</h3>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm uppercase opacity-90">Explorar</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- 6. Featured New Arrivals -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-lg">
+<h2 class="font-headline-lg text-headline-lg">Novedades Destacadas</h2>
+<a class="font-label-md text-label-md uppercase tracking-widest border-b border-primary" href="#">Ver Todo</a>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden mb-md aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-opacity duration-500" data-alt="A premium knit sweater in ivory white, showcased in a minimalist interior with subtle warm lighting. The image emphasizes the high-quality texture and sustainable wool material." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4FVhPkngZdMkOYWuFs-U_ohYozFcKvdcYxz0BJ4Lcm-sQv8ZNbu3mwskWoH4irKeLFGXoDP-dj_J_61gLnunVudENWDFXAcJn5hpJaG64BqxBZZoJ6GefdYWnASmnsDyQfp9h1v7t_jBamTGfDDP_laDrRTnWn8w_ONY_hcyFejQh7opbaHqgCpzYQOJoTGjMBPeSJ8SwI-SudMSs6f7gjJ1x78Zf3AQFiFYtpuDzKcM_JfLHEijbCReyJZZuu8-rzFbeA-nIo5M"/>
+<img class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" data-alt="Alternative angle of a minimalist ivory knit sweater, focusing on the refined stitching and soft material details under natural daylight, evoking a sense of quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1BzCwunp8bs-rm_3xNLPQKRVA9yFTCz0hIrfDIX_l6wm4rM7-Qf01RXISq84kfe0JIOUA0WuJ4b9-5UudoX-t34Xw3sIObFRMD6mq3PoxPcVkC8y4dCvYCfnhfM8WrujE3t8UqGGN_gPR4J5X3uBcnnEADelCCRnJjteNwUvXwMqdoxgMoRV958eo5BlFQEykzbsyDW4G2Z0KElQjsED0W1qERmy5dzhgLfXYj6lmiRc4cByZtY8-ycRVW1kBo0-QRdk8ui6ecE"/>
+<span class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter">Nuevo</span>
+<button class="absolute bottom-0 left-0 w-full bg-primary text-on-primary py-4 font-label-md uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300">Add to cart</button>
+</div>
+<div class="text-center">
+<h4 class="font-body-md text-body-md mb-1">Jersey Punto Premium</h4>
+<p class="font-body-md text-on-surface-variant mb-2">89,00€</p>
+<div class="flex justify-center items-center gap-1 text-[12px] text-on-tertiary-container">
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface-variant">(42)</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden mb-md aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-opacity duration-500" data-alt="Tailored charcoal trousers displayed in an editorial style against a warm beige wall. The lighting is soft and directional, highlighting the clean lines and timeless design of the garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJVPoKFNXNhhc_TnT-ZHlCYENhB_1JunlzWmHibLfZ1sfxYWpyYMmlR5l3aorpqulEo5nu1BZN_DfyEYxYy3BpjewMW6rz10Zpzh1s4NgvzLcNLx7wDXS7dgDAPxOVgGC1p3dYpjt1B58mdteDfGnjnKTAhYpXKRRFPbyLu7jKCQLv18RopdIcfTpoxjWtDo09HJ_KcVNuXpyCxQXMsXVlMtF0sKrP0WZrwkwl7Sb67P0UggnmergHhJ9Fx3lbfFJnA5Tnf2_ScnU"/>
+<span class="absolute top-sm left-sm bg-tertiary-container text-on-tertiary-container font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter">Últimas unidades</span>
+<button class="absolute bottom-0 left-0 w-full bg-primary text-on-primary py-4 font-label-md uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300">Add to cart</button>
+</div>
+<div class="text-center">
+<h4 class="font-body-md text-body-md mb-1">Pantalón Sastre Gris</h4>
+<p class="font-body-md text-on-surface-variant mb-2">115,00€</p>
+<div class="flex justify-center items-center gap-1 text-[12px] text-on-tertiary-container">
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 0.5;">star</span>
+<span class="ml-1 text-on-surface-variant">(18)</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden mb-md aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Classic white organic cotton t-shirt presented with a high-end fashion aesthetic. The lighting creates subtle highlights on the fine weave of the fabric, reinforcing the brand's quality-focused identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT_dLSvYWUlKUl23EtNWJ1Fxyx_s3WbOOOZ19giBqvSHamGtYPspyc8JLx526KTW_NvsbFQf1yd4QA6EG5h9ccwexXZ22E3BLgM4sk6WWgL9w4bef_1pbkhiItJmBzhrSdq723O8OjUKHDGw8Obz4Ii6Ltu5whGzxE7zBlMlFD_RNND5dAsIbNlZvuKrFAhZoxVHOkpjJ2jvhCfaPGI9V2C9RTlRoSF0q7s257h1kfC2E2K8OqxUFo4Smp3Pk-KdOYSK5Qa9WcpLc"/>
+<button class="absolute bottom-0 left-0 w-full bg-primary text-on-primary py-4 font-label-md uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300">Add to cart</button>
+</div>
+<div class="text-center">
+<h4 class="font-body-md text-body-md mb-1">Camiseta Algodón Orgánico</h4>
+<p class="font-body-md text-on-surface-variant mb-2">35,00€</p>
+<div class="flex justify-center items-center gap-1 text-[12px] text-on-tertiary-container">
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface-variant">(124)</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden mb-md aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist long coat in deep navy blue, styled with sharp lines and high-quality wool finish. Captured in a cold-toned, sophisticated urban environment with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQRfzp5P3OLOq0vTS8-OirZgEw5bJqWxRpdFWfEdcnOxeB9_r56IwOyK8WCX7KLAnfszyU1-Zk-1XPn2DtiQ5RFK_PlEy-7vzD48YRJuc9vqW61CpzgAk6YX9B7yIrgscqwlDetz47gxdphXcCAVO5qOL4crt6d0qNvJjTn5OS9gs0X_2-gITOZ0N277oJ6RQH0-EELcOAw9-E9CEQ8uxYqd9gSVug0vg93OHG8Z6oTaBsdxq_6gXmgCunNAXJqgLUq6N3LmQax4k"/>
+<span class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter">Nuevo</span>
+<button class="absolute bottom-0 left-0 w-full bg-primary text-on-primary py-4 font-label-md uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300">Add to cart</button>
+</div>
+<div class="text-center">
+<h4 class="font-body-md text-body-md mb-1">Abrigo Lana Estructurado</h4>
+<p class="font-body-md text-on-surface-variant mb-2">195,00€</p>
+<div class="flex justify-center items-center gap-1 text-[12px] text-on-tertiary-container">
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface-variant">(8)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Customer Reviews -->
+<section class="py-xl bg-surface-container-high">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg mb-lg">Lo que dicen nuestros clientes</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter text-left mb-lg">
+<!-- Review Card 1 -->
+<div class="bg-surface p-lg shadow-sm">
+<div class="flex items-center gap-md mb-md">
+<img alt="Client" class="w-12 h-12 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9lN9uRJr855lON-UfUF2uSJWg0RrJJzTyKo_8tfn4hL-U0LqTXJIIZkqkrFGeRqTLLb43L79xF8SLNx8bfgJtKTHowSMw5m-jgtJvzWGBegDnC_Os0d2V4zzYAoQaB67hb4asTG3MtoLnM12kjyp04OIobhUKbqS2ccbxkYBckQQyQOO2Z74ogyAHpNafHSVpJXIETqwWggwMRLIWS2fRg_In2YZHnjf9eMHX3BAnfvto-TlzqxrxByQWi6bJKZe-TMyCRYt7PgU"/>
+<div>
+<h5 class="font-label-md text-label-md">Elena M.</h5>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Madrid</p>
+</div>
+</div>
+<div class="flex text-on-tertiary-container mb-sm">
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-md">"La calidad de los materiales es excepcional. Se nota que son prendas pensadas para durar años."</p>
+<div class="flex items-center gap-sm pt-md border-t border-outline-variant/10">
+<img alt="Thumbnail" class="w-8 h-8 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9lXn2JiyKCOTUN14u8KGfqnCPCV0Z1uQ0ct00upBWv2T6c8BYJ27ib9iHMWY7lQ-OaC5WyqO1K4PoQoZuhEWz8nm77-C7uBifnYGb5d3apHyFQSBasojFMGv7ZOhre7_DB3EOALbsTQ5PV7YeNzMexNHZTx58_A20b83MyD-E1hAhiKozXV7rNj_3dnszEFmDcAnYfjgwoRzvXP7VAWvUiXRp6bvZxZJB3aGY8ZuC0IPihSCEbMFwFVDwHIBJy6ml8pcBD7ViT6o"/>
+<span class="text-label-sm text-on-surface-variant">Jersey Punto</span>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="bg-surface p-lg shadow-sm">
+<div class="flex items-center gap-md mb-md">
+<img alt="Client" class="w-12 h-12 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfNIeGEeSxNtoNYBXUXYZ_IMMemAoafJhJkKDa_U-fys310FJcwVGffRv-CayW0THlvXJbTp9XB3WZGB41sl02Jta2IzRJIFm2oXeskWyd65WDhZ97obGtSrpdfyKfF7cIBVABg0w2wipmVE4_7d7eSoQcjy7SI73-Nmz0YtOv5s-rSnKCULDAQO-KK0QXbwas5PN-uR4LWayersrGoEtJgciSjd0edSeP1tx3_eA9y_MJNknFynetg5EVPnAVvny9avlOqgRrhAw"/>
+<div>
+<h5 class="font-label-md text-label-md">Carlos R.</h5>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Barcelona</p>
+</div>
+</div>
+<div class="flex text-on-tertiary-container mb-sm">
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-md">"El corte es perfecto. Buscaba básicos atemporales y PERZA ha superado mis expectativas."</p>
+<div class="flex items-center gap-sm pt-md border-t border-outline-variant/10">
+<img alt="Thumbnail" class="w-8 h-8 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgSIjjS8E5hqj90ZSq_w2AKo0c7yIzsmQGjsZkvXyp_8IluOiGpVy60rwoZAioXfrkI_9vHg4KYxhs7xQzl_re5y_NI_RMIDiKfreijA_bDLRrEzfcfBoqm9kinKQcVsMpMCwaKr29J3yyfL_rwhxjK0D1kK69yjrR6GEZwnKK5NBjQW1TivJEv89rF_71SVvAAa5TQHP2RRfW0hU4MlPy2XxtlPMRZ4J9QhCjR7hUE5u-COoVsjUTSc5jPoKBa6fCswLUuz7SP64"/>
+<span class="text-label-sm text-on-surface-variant">Pantalón Sastre</span>
+</div>
+</div>
+<!-- Review Card 3 -->
+<div class="bg-surface p-lg shadow-sm">
+<div class="flex items-center gap-md mb-md">
+<img alt="Client" class="w-12 h-12 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRRi16IC81S0EOaw6AXabRwy1xUJyMmQ2C6N1pta0htaf7ZQ6LezciiFK-GQtfKUuhoUmq0lpOJWfBTtW4Ij6W-9C8PLPfBo3GeWkTcQWFyRzH0ZNYy0U96tYIFzxBP7RAnN8SmlpP9tWd5erRfYNSrSB39EkVHwS_VfrRjBidSPdj3eqz1ijMGgQpKbB7Q8JuKhzU81c4KT4zTpG0gqoVlGc8NaJqNsnloHlU-1YmInY9cDndYg6k4WXFZrR2MGJACk-woLveFI"/>
+<div>
+<h5 class="font-label-md text-label-md">Sofía G.</h5>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Valencia</p>
+</div>
+</div>
+<div class="flex text-on-tertiary-container mb-sm">
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-md">"Envío rapidísimo y el packaging es precioso y ecológico. Se nota el cariño en cada detalle."</p>
+<div class="flex items-center gap-sm pt-md border-t border-outline-variant/10">
+<img alt="Thumbnail" class="w-8 h-8 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKPRNQqsq_PKbtMbFKWGvCvO224SoN0XPy1rOjoHiY4GesJi0C2L4XLBt3bI-P_xUzIXrdJP1SLeb3-b9YvF4uS0mpWK3oJvVqa9mD1INnvGf3Xl4A8SX4tPZ3cl3eaXX1rR8ENSHr00cbpun_C8xp5DiEJdHtfc1UPzzqAKxVoYAIzCowNByz6jA4f9iTCc1l7qyBdv6y5BzIHSauLLYcHxsbo1FW_Xk3qLx4LCXaZ0XR1gQyxV6nbWMP9aDMUmgh5knYLBA3NMY"/>
+<span class="text-label-sm text-on-surface-variant">Camiseta Algodón</span>
+</div>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">4.8 de 5 basado en 2.400 reseñas verificadas</p>
+</div>
+</section>
+<!-- 8. History & Values -->
+<section class="grid grid-cols-1 md:grid-cols-2">
+<div class="aspect-square md:aspect-auto">
+<img class="w-full h-full object-cover" data-alt="Close up image of hands touching luxury textile fabric, representing high quality craftsmanship and material focus. Soft warm lighting and neutral tones emphasize the organic, premium quality of the product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHN6F7-uaWGhL_a0CF_P-cyNsjFmrLoXm82r61t5XFAVcpb95Vp4qbP_T4tfczVugpJefUXMZLHDAnah1JXfKJNdcLV67zL1FgRZRH3QW7BP-1hNHGg3X6_j87jdA7ZTwxx8Q7NWpjS-4VKQE0ccOWtXjhISVQeDKncLWQ8s0kJ34H_3rMs2JMeVndv2rLcMAwFKNzWNul8fy1Dh0wnBDfIZ9hSydY5__jbDPMuWMn6g4tpkKhIasZ3SmrV42WqnUWNLbXLGuB0Aw"/>
+</div>
+<div class="bg-surface py-xl px-margin-mobile md:px-xl flex flex-col justify-center">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-md leading-tight">Creamos para durar, no para seguir tendencias</h2>
+<p class="font-body-lg text-body-lg mb-lg text-on-surface-variant">Nuestra filosofía se basa en la honestidad de los materiales y la pureza de las formas. Creemos en un consumo consciente que prioriza la longevidad sobre la inmediatez.</p>
+<div class="space-y-md mb-xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-[28px]">verified</span>
+<div>
+<h6 class="font-label-md text-label-md">Calidad superior</h6>
+<p class="text-label-sm text-on-surface-variant">Lana merino y algodón orgánico certificado.</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-[28px]">draw</span>
+<div>
+<h6 class="font-label-md text-label-md">Diseño atemporal</h6>
+<p class="text-label-sm text-on-surface-variant">Siluetas que trascienden las modas pasajeras.</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-[28px]">eco</span>
+<div>
+<h6 class="font-label-md text-label-md">Impacto mínimo</h6>
+<p class="text-label-sm text-on-surface-variant">Producción ética y materiales sostenibles.</p>
+</div>
+</div>
+</div>
+<a class="border border-primary text-primary px-10 py-4 font-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all inline-block w-fit" href="#">Conoce nuestra historia</a>
+</div>
+</section>
+<!-- 9. UGC Gallery -->
+<section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg mb-lg">La comunidad PERZA</h2>
+<div class="masonry space-y-gutter mb-lg">
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Lifestyle photo of a customer wearing PERZA outfit in a minimalist urban café setting. Soft high-key lighting creates a clean, premium brand atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_BeaBBqFOl_HKWjstbENQn7pWbuWvxvBaWb7QPfKuE657TJitCkWsk23P-QZ-xhPk1Xkkz--9HXut7fJN9DJXrmTn6s_L6HrZdn3fhXXJvnt1oiMahQcBrB05_ADSPRJQHuU9VcWQJE2tRIM7CQEJFYmbOuAYiS85QttWyvoYFJ8tQKL_1dRZzyf8skfHd7uBuDfO8jiyLdB6cm_y2SObiBucuZSCD39yZBuMYqiXfxIcet82ciShlOnWrXq5jQOdhdgY7jCt8PM"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@sofia_lifestyle</div>
+</div>
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Close up editorial shot of minimalist clothing details from a PERZA customer's wardrobe. Balanced lighting highlights textures and high-end craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5ghlzNMREbzR4RWljXMq9XiTdPnf-MhbS4uTdcCybVhZ_M7K18_ngO3QrS-MqLn1r0F33A7vkW7Kyaj1JVlT6wN_XOiRlsGv1qNhQyeVrW-g82sOl5KELgiCXv26Mp4UlAupKj58oPmpdikevJO6qtvOU_4haUUpEqVLHB5E8cKZa1ffP6xMQsJG2UQoR_4NrhxlKdVV4zdVyuSrZ293vOdNqLU00MZHox-FNK2y87W0kYfh7UwIFJ3aF4h4ONJXCRKC8eT4BlTg"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@minimal_mark</div>
+</div>
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Portrait of a young man in a clean beige sweater in an architectural space with natural light. The aesthetic is calm, modern, and high-fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-7kVVAeU10RMwTzxU6c6BB70ymzFAFAUyTgNOANtBlkEQy_d7r6Li6rEvAxiIgMenMTNtzdpUQ3YX5jplCrPRSq7CDNpYX_8f6nia_t9LkSLBf6HQVGyqtD3g3zrursr73wcs2fw9Zh40LOTUEUj5BXVVSBMUwj3Y_L1aBVPAVNDw9jpx8JLtcFQ0wNtZrGIN1fwVpRI2GkRnQKNuqfWedEB88kHqOf4myUfiKMo6Tv5v4LOFP8nshTccpDIeqNIxd2_t_KjhLYM"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@lucas_v</div>
+</div>
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Outdoor lifestyle shot of a woman in minimalist clothing standing against a white textured wall in direct sunlight. High contrast and clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEPtWIUKKAebLMBnfRCpi-W89qaCbsfX_4OgzxJRs-RE0nHrxnqCzflKz5S5UfgiU2lvPCs4YlW4fdz55tX9IvbjgR542-_h9mI11KgApQzz0dKxw0Q7-wcKuNldFWGaKNpTXwnqdoQGDbzMyovnukpHZrWRNj2Np1qOn1RtBLG_hWJtZgvqSldbZ2DdNBJ6-_zhWH3YOz6rNDaTQ145V3KFG2aDB7syqrqHMr_n-6_WXoUaDeSNHYlAGbJHHHXesvfR42mGXmClU"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@elena_daily</div>
+</div>
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Minimalist indoor shot of high-quality clothing pieces neatly folded, showcasing a curated capsule wardrobe aesthetic in warm neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdauXX7DWyFxDvE3xaAPzXkHz0foNHF4Q7qxfPXgkhL1iv_R-X1gsuHjCms0SGqvjhUkxa7szLja_HGq_Jdi7zs3JeAaosZD1VcIEpJot4V_XgivED9j4flcs9aUN1ZrMaItx9LnReKbLKOtybwUAYmciOFzmWn2DWD_8ZQGjEIllxrKNDj_dOWoKRGcUHpWxI56sz3DMvY409oNtuJYCbUsf15ye_GipzS1_ujtaEk-ek_mMA_loIJaobdYyojlRDnEjKQOIgXxE"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@ana_decor</div>
+</div>
+<div class="relative group overflow-hidden">
+<img class="w-full h-auto" data-alt="Modern fashion enthusiast wearing a tailored PERZA coat in a minimalist gallery. Soft studio lighting and clean lines define the aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOmwGk2wgyrI_SwQKdk3IBHnXeIBsJDoa4iXwSz6aO0daVbO6uRN46-YDE9XNol7CnfRJqyBj6WmAi701g7KvvpV9SsrI0gE1BduYZ8r-KYzIHIH7F2FXU4fhBxR-N1ww6BCpH8fzujdYNxxMXyAz-jOGRx3YPEWh0VCCKIqnuVzwP7r8crJZh3MLfhZ-XsyUStN5KQHHPEqcdq-Jff-TYAmMm96XqF7rlYghUMJCiK3PNZ0lhocvglo6zWB4YpnTzt4UOgeHjgP4"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary font-label-md">@urban_curator</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-10 py-4 font-label-md uppercase tracking-widest hover:bg-on-surface-variant transition-colors">Síguenos en @perza</button>
+</section>
+<!-- 10. Purchase Guarantees -->
+<section class="border-t border-outline-variant/10 py-lg">
+<div class="max-w-container-max mx-auto px-margin-mobile flex flex-wrap justify-between items-center gap-gutter text-on-surface-variant">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-[24px]">lock</span> <span class="font-label-md uppercase tracking-wider">Pago seguro SSL</span></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-[24px]">schedule</span> <span class="font-label-md uppercase tracking-wider">Envío en 24–48h</span></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-[24px]">replay</span> <span class="font-label-md uppercase tracking-wider">Devolución fácil 30 días</span></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-[24px]">recycling</span> <span class="font-label-md uppercase tracking-wider">Packaging sostenible</span></div>
+</div>
+</section>
+<!-- 11. Email Capture -->
+<section class="bg-primary text-on-primary py-xl">
+<div class="max-w-2xl mx-auto px-margin-mobile text-center">
+<h2 class="font-headline-lg text-headline-lg mb-4">Acceso anticipado a cada colección</h2>
+<p class="font-body-lg text-body-lg mb-lg opacity-80">Suscríbete y recibe un 10% en tu primer pedido</p>
+<form class="flex flex-col md:flex-row gap-gutter mb-md">
+<input class="flex-1 bg-transparent border-b border-on-primary text-on-primary placeholder:text-on-primary/50 focus:border-on-primary-fixed py-4 px-0 ring-0 focus:ring-0 transition-all text-body-md" placeholder="Email" type="email"/>
+<button class="bg-on-primary text-primary px-10 py-4 font-label-md uppercase tracking-widest hover:opacity-90 transition-opacity" type="submit">Suscribirme</button>
+</form>
+<p class="text-label-sm opacity-60">Sin spam. Solo lanzamientos y novedades exclusivas.</p>
+</div>
+</section>
+</main>
+<!-- 12. Footer -->
+<footer class="bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-on-surface w-full py-xl">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-2 md:col-span-1 flex flex-col gap-md">
+<a class="font-display-lg text-display-lg text-on-primary dark:text-on-surface" href="/">PERZA</a>
+<p class="font-body-md text-on-primary-fixed-variant max-w-xs">Creando piezas atemporales para el guardarropa moderno desde una visión minimalista y ética.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h6 class="font-label-md text-label-md uppercase tracking-widest mb-xs">Tienda</h6>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">New Arrivals</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Essentials</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Collections</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Size Guide</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h6 class="font-label-md text-label-md uppercase tracking-widest mb-xs">Ayuda</h6>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Shipping</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Returns</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Contact</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Sustainability</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h6 class="font-label-md text-label-md uppercase tracking-widest mb-xs">Legal</h6>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Privacy Policy</a>
+<a class="text-on-primary-fixed-variant hover:text-on-primary-container transition-colors font-body-md" href="#">Terms of Service</a>
+<div class="mt-md flex gap-gutter">
+<a class="hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-xl pt-lg border-t border-on-primary/10 text-on-primary-fixed-variant text-label-sm text-center">
+            © 2024 PERZA. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Simple Scroll effect for Navbar
+        window.onscroll = function() {
+            var nav = document.getElementById('main-nav');
+            var announcement = document.getElementById('announcement-bar');
+            
+            if (window.pageYOffset > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.add('bg-white/100');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.remove('bg-white/100');
+            }
+        };
+    </script>
+</body></html>
